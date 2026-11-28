@@ -1,4 +1,5 @@
 import logo from '../../assets/images/Casa_Chalora_Logo.png';
+import yatharthLogo from '../../assets/images/yatharth-logo.png';
 import site from '../../siteConfig';
 import { NAV_LINKS } from '../Navbar/Navbar';
 
@@ -34,7 +35,10 @@ export default function Footer() {
         <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
         <span className="footer__credit">
           Managed by{' '}
-          <a href="https://www.yatharthsocial.com/" target="_blank" rel="noopener noreferrer">Yatharth</a>
+          <a href="https://www.yatharthsocial.com/" target="_blank" rel="noopener noreferrer"
+            aria-label="Yatharth (opens in a new tab)">
+            <img src={yatharthLogo} alt="Yatharth" width="95" height="24" />
+          </a>
         </span>
         <a href="#top" className="footer__top">Back to top ↑</a>
       </div>

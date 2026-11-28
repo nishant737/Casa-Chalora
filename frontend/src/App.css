@@ -848,13 +848,23 @@ p { margin: 0 0 18px; color: var(--muted); }
   color: rgba(246, 241, 231, 0.55);
 }
 
-.footer__credit { text-align: center; }
-.footer__credit a {
-  color: var(--cream);
-  text-decoration: underline; text-underline-offset: 3px;
-  text-decoration-color: rgba(246, 241, 231, 0.4);
+.footer__credit {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 18px;
+  letter-spacing: 0.01em;
+  color: rgba(246, 241, 231, 0.75);
+  white-space: nowrap;
 }
-.footer__credit a:hover { text-decoration-color: var(--cream); }
+.footer__credit a { display: inline-block; margin-left: 1px; }
+.footer__credit img {
+  display: inline-block;
+  height: 24px; width: auto;
+  vertical-align: -7px;   /* sit the wordmark on the text baseline */
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+.footer__credit a:hover img { opacity: 1; }
 .footer__top { justify-self: end; }
 
 @media (max-width: 760px) {
