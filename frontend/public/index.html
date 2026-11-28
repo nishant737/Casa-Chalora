@@ -1,46 +1,291 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1f3a2e" />
-    <meta
-      name="description"
-      content="Casa Chalora — a private 3-bedroom villa with a pool in Candolim, North Goa. Sleeps up to 9."
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+    <script>document.documentElement.className += ' js';</script>
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>Casa Chalora — Luxury Villa</title>
+    <title>Casa Chalora | Luxury 3BHK Private Pool Villa in Candolim, North Goa</title>
+    <meta name="description" content="Luxury 3BHK private pool villa in Candolim, North Goa for up to 9 guests. Cook, butler, pet-friendly. From ₹19,999/night. Book direct with the owner." />
+    <link rel="canonical" href="https://stay.casachalora.com/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#1f3a2e" />
+
+    <!-- Location -->
+    <meta name="geo.region" content="IN-GA" />
+    <meta name="geo.placename" content="Candolim, North Goa, India" />
+
+    <!-- Icons -->
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <!-- Social sharing (WhatsApp, Facebook, Instagram, X, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Casa Chalora" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://stay.casachalora.com/" />
+    <meta property="og:title" content="Casa Chalora | Luxury 3BHK Private Pool Villa in Candolim, North Goa" />
+    <meta property="og:description" content="Luxury 3BHK private pool villa in Candolim, North Goa for up to 9 guests. Cook, butler, pet-friendly. From ₹19,999/night. Book direct with the owner." />
+    <meta property="og:image" content="https://stay.casachalora.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Casa Chalora private pool villa in Candolim, North Goa" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Casa Chalora | Luxury 3BHK Private Pool Villa in Candolim, North Goa" />
+    <meta name="twitter:description" content="Luxury 3BHK private pool villa in Candolim, North Goa for up to 9 guests. Cook, butler, pet-friendly. From ₹19,999/night. Book direct with the owner." />
+    <meta name="twitter:image" content="https://stay.casachalora.com/og-image.jpg" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Structured data for Google and AI answer engines.
+         The FAQ text must match src/faq.js (App.test.js checks this). -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://stay.casachalora.com/#website",
+          "url": "https://stay.casachalora.com/",
+          "name": "Casa Chalora",
+          "inLanguage": "en-IN"
+        },
+        {
+          "@type": "LodgingBusiness",
+          "@id": "https://stay.casachalora.com/#villa",
+          "name": "Casa Chalora",
+          "description": "Casa Chalora is a luxury 3-bedroom private pool villa in Candolim, North Goa. The entire villa is booked by one group of up to 9 guests, with 3 air-conditioned king bedrooms, 5 bathrooms, a private 37 × 11 ft pool, a cook on request, a butler and staff, a bar, BBQ and a garden lawn. Pets are welcome. Book directly with the owner.",
+          "url": "https://stay.casachalora.com/",
+          "image": [
+            "https://stay.casachalora.com/og-image.jpg"
+          ],
+          "logo": "https://stay.casachalora.com/logo512.png",
+          "telephone": "+91-78292-53671",
+          "email": "casachalora@gmail.com",
+          "priceRange": "From ₹19,999 + taxes per night",
+          "currenciesAccepted": "INR",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Candolim",
+            "addressRegion": "Goa",
+            "postalCode": "403515",
+            "addressCountry": "IN"
+          },
+          "containedInPlace": {
+            "@type": "Place",
+            "name": "North Goa, India"
+          },
+          "hasMap": "https://maps.google.com/?q=Candolim+North+Goa",
+          "checkinTime": "14:00",
+          "checkoutTime": "11:00",
+          "petsAllowed": true,
+          "numberOfRooms": 3,
+          "amenityFeature": [
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Private swimming pool",
+              "value": true
+            },
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Air conditioning",
+              "value": true
+            },
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Bar",
+              "value": true
+            },
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "BBQ area",
+              "value": true
+            },
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Indoor and outdoor games",
+              "value": true
+            },
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Cook on request",
+              "value": true
+            },
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Butler and staff",
+              "value": true
+            },
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Staff and driver accommodation",
+              "value": true
+            },
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Garden lawn",
+              "value": true
+            },
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Pet friendly",
+              "value": true
+            }
+          ],
+          "makesOffer": {
+            "@type": "Offer",
+            "name": "Entire villa, up to 9 guests",
+            "price": 19999,
+            "priceCurrency": "INR",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 19999,
+              "priceCurrency": "INR",
+              "unitText": "night",
+              "valueAddedTaxIncluded": false
+            }
+          },
+          "sameAs": [
+            "https://www.instagram.com/casachaloragoa/"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://stay.casachalora.com/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Where is Casa Chalora located?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Casa Chalora is in Candolim, North Goa (PIN 403515), in a quiet, green neighbourhood close to Candolim Beach, Calangute, Baga and Fort Aguada."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How many guests can stay at Casa Chalora?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Up to 9 guests. The villa has 3 air-conditioned bedrooms with king beds and 5 bathrooms, and you book the entire villa, so nothing is shared with other guests."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does the villa have a private pool?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The private pool is 37 × 11 ft with a shallow corner for children, is open from 8 AM to 10 PM, and is used only by your group."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How much does Casa Chalora cost per night?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Rates start from ₹19,999 + taxes per night for the whole villa, which is about ₹2,222 per person when 9 guests share. The exact rate depends on your dates, so send them on WhatsApp for a quote."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is Casa Chalora pet-friendly?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, pets are welcome for a pet fee of ₹1,500."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are meals and staff available at the villa?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. A cook prepares meals on request and a butler and staff are at the villa throughout your stay. There is also a BBQ area and a bar counter."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What are the check-in and check-out times?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Check-in is from 2:00 PM and check-out is by 11:00 AM."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I book Casa Chalora?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Book directly with the owner, Joshua. Send your dates on WhatsApp or call +91 78292 53671 between 9 AM and 10 PM, and he will reply with availability and the rate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is Casa Chalora good for families and groups of friends?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. With 3 bedrooms, a private pool with a shallow corner, a lawn, indoor and outdoor games and a bar, it suits families, groups of friends and small celebrations."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is it a good getaway from Bangalore, Mumbai, Pune or Hyderabad?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Goa is a short flight from Bangalore, Mumbai, Pune and Hyderabad, and both Goa airports, Mopa (GOX) and Dabolim (GOI), are roughly an hour’s drive from Candolim."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+      /* Plain-HTML summary below is for crawlers that don't run JavaScript.
+         Browsers with JS hide it and React replaces it with the full site. */
+      .js .seo-static { display: none; }
+      .seo-static { max-width: 760px; margin: 0 auto; padding: 40px 20px; font-family: Georgia, serif; line-height: 1.6; color: #1e2420; }
+    </style>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
+    <div id="root">
+      <main class="seo-static">
+        <h1>Casa Chalora: a luxury private pool villa in Candolim, North Goa</h1>
+        <p>Casa Chalora is a 3-bedroom (3BHK) private pool villa in Candolim, North Goa, India. You book the entire villa for up to 9 guests: 3 air-conditioned bedrooms with king beds, 5 bathrooms, a private 37 × 11 ft pool with a shallow corner for children, a garden lawn, a bar, BBQ, and indoor and outdoor games. A cook prepares meals on request, and a butler and staff are at the villa throughout your stay. Pets are welcome.</p>
+        <p>Rates start from ₹19,999 + taxes per night for the whole villa (about ₹2,222 per person when 9 share). Check-in 2:00 PM, check-out 11:00 AM.</p>
+        <h2>Book directly with the owner</h2>
+        <p>Send your dates to Joshua on WhatsApp or call <a href="tel:+917829253671">+91 78292 53671</a> (9 AM to 10 PM). Email: <a href="mailto:casachalora@gmail.com">casachalora@gmail.com</a>. Instagram: <a href="https://www.instagram.com/casachaloragoa/">@casachaloragoa</a>.</p>
+        <h2>Location</h2>
+        <p>Candolim, North Goa 403515, India. Close to Candolim Beach, Calangute, Baga and Fort Aguada.</p>
+        <h2>Frequently asked questions</h2>
+        <dl>
+          <dt>Where is Casa Chalora located?</dt>
+          <dd>Casa Chalora is in Candolim, North Goa (PIN 403515), in a quiet, green neighbourhood close to Candolim Beach, Calangute, Baga and Fort Aguada.</dd>
+          <dt>How many guests can stay at Casa Chalora?</dt>
+          <dd>Up to 9 guests. The villa has 3 air-conditioned bedrooms with king beds and 5 bathrooms, and you book the entire villa, so nothing is shared with other guests.</dd>
+          <dt>Does the villa have a private pool?</dt>
+          <dd>Yes. The private pool is 37 × 11 ft with a shallow corner for children, is open from 8 AM to 10 PM, and is used only by your group.</dd>
+          <dt>How much does Casa Chalora cost per night?</dt>
+          <dd>Rates start from ₹19,999 + taxes per night for the whole villa, which is about ₹2,222 per person when 9 guests share. The exact rate depends on your dates, so send them on WhatsApp for a quote.</dd>
+          <dt>Is Casa Chalora pet-friendly?</dt>
+          <dd>Yes, pets are welcome for a pet fee of ₹1,500.</dd>
+          <dt>Are meals and staff available at the villa?</dt>
+          <dd>Yes. A cook prepares meals on request and a butler and staff are at the villa throughout your stay. There is also a BBQ area and a bar counter.</dd>
+          <dt>What are the check-in and check-out times?</dt>
+          <dd>Check-in is from 2:00 PM and check-out is by 11:00 AM.</dd>
+          <dt>How do I book Casa Chalora?</dt>
+          <dd>Book directly with the owner, Joshua. Send your dates on WhatsApp or call +91 78292 53671 between 9 AM and 10 PM, and he will reply with availability and the rate.</dd>
+          <dt>Is Casa Chalora good for families and groups of friends?</dt>
+          <dd>Yes. With 3 bedrooms, a private pool with a shallow corner, a lawn, indoor and outdoor games and a bar, it suits families, groups of friends and small celebrations.</dd>
+          <dt>Is it a good getaway from Bangalore, Mumbai, Pune or Hyderabad?</dt>
+          <dd>Yes. Goa is a short flight from Bangalore, Mumbai, Pune and Hyderabad, and both Goa airports, Mopa (GOX) and Dabolim (GOI), are roughly an hour’s drive from Candolim.</dd>
+        </dl>
+      </main>
+    </div>
+    <noscript>Enable JavaScript to see photos, videos and the booking form.</noscript>
   </body>
 </html>

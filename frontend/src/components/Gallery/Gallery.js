@@ -44,6 +44,12 @@ const TABS = [
 
 const INITIAL = 12;
 
+const ALT = {
+  villa: 'Casa Chalora private pool villa and garden in Candolim, North Goa',
+  rooms: 'Bedroom and living space inside Casa Chalora villa, Goa',
+  films: 'Video tour of Casa Chalora villa, Goa',
+};
+
 function PlayIcon() {
   return (
     <span className="tile__play" aria-hidden="true">
@@ -109,14 +115,14 @@ export default function Gallery() {
           {shown.map((item, i) => (
             <button key={item.src} className={`tile tile--${item.type}`}
               onClick={() => setOpen(i)}
-              aria-label={item.type === 'video' ? 'Play villa film' : 'Open photo'}>
+              aria-label={item.type === 'video' ? 'Play villa film' : `Open photo: ${ALT[item.cat]}`}>
               {item.type === 'video' ? (
                 <>
                   <video src={`${item.src}#t=0.5`} muted playsInline preload="metadata" />
                   <PlayIcon />
                 </>
               ) : (
-                <img src={item.src} alt="Casa Chalora" loading="lazy" />
+                <img src={item.src} alt={ALT[item.cat]} loading="lazy" />
               )}
             </button>
           ))}
@@ -139,7 +145,7 @@ export default function Gallery() {
           <figure className="lightbox__body" onClick={e => e.stopPropagation()}>
             {current.type === 'video'
               ? <video key={current.src} src={current.src} controls autoPlay playsInline />
-              : <img src={current.src} alt="Casa Chalora" />}
+              : <img src={current.src} alt={ALT[current.cat]} />}
             <figcaption>{open + 1} / {items.length}</figcaption>
           </figure>
           <button className="lightbox__nav lightbox__nav--next" aria-label="Next"

@@ -1,3 +1,23 @@
-# https://www.robotstxt.org/robotstxt.html
+# Casa Chalora — all search engines and AI assistants are welcome.
 User-agent: *
-Disallow:
+Allow: /
+
+# AI search / answer engines (explicitly allowed so the villa can be cited)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://stay.casachalora.com/sitemap.xml

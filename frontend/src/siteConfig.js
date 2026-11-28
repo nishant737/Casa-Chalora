@@ -1,7 +1,7 @@
 // Every contact detail on the site comes from here — edit once, updates everywhere.
 const site = {
   name: 'Casa Chalora',
-  tagline: 'A private villa in the green heart of North Goa',
+  tagline: 'A private pool villa in Candolim, North Goa',
   location: 'Candolim, North Goa',
   address: ['Casa Chalora, Candolim', 'North Goa – 403515, India'],
 

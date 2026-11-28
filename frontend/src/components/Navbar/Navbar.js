@@ -7,6 +7,7 @@ export const NAV_LINKS = [
   { id: 'gallery',   label: 'Gallery' },
   { id: 'stay',      label: 'Your Stay' },
   { id: 'location',  label: 'Location' },
+  { id: 'faq',       label: 'FAQ' },
 ];
 
 export default function Navbar() {

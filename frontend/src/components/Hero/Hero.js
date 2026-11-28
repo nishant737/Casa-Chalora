@@ -35,7 +35,7 @@ export default function Hero() {
 
       <div className="hero__content">
         <img src={logo} alt="Casa Chalora" className="hero__logo" />
-        <p className="hero__tagline">{site.tagline}</p>
+        <h1 className="hero__tagline">{site.tagline}</h1>
         <ul className="hero__facts">
           <li>{site.maxGuests} Guests</li>
           <li>3 Bedrooms</li>

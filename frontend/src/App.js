@@ -9,6 +9,7 @@ import Gallery   from './components/Gallery/Gallery';
 import Stay      from './components/Stay/Stay';
 import Enquire   from './components/Enquire/Enquire';
 import Location  from './components/Location/Location';
+import Faq       from './components/Faq/Faq';
 import Footer    from './components/Footer/Footer';
 
 export default function App() {
@@ -26,6 +27,7 @@ export default function App() {
         <Gallery />
         <Stay />
         <Location />
+        <Faq />
       </main>
       <Footer />
     </>
