@@ -850,18 +850,16 @@ p { margin: 0 0 18px; color: var(--muted); }
 
 .footer__credit {
   text-align: center;
-  font-family: var(--serif);
-  font-size: 18px;
-  letter-spacing: 0.01em;
-  color: rgba(246, 241, 231, 0.75);
+  font-size: 14px;            /* same as the rest of this row */
+  color: rgba(246, 241, 231, 0.6);
   white-space: nowrap;
 }
-.footer__credit a { display: inline-block; margin-left: 1px; }
+.footer__credit a { display: inline-block; }
 .footer__credit img {
   display: inline-block;
-  height: 24px; width: auto;
-  vertical-align: -7px;   /* sit the wordmark on the text baseline */
-  opacity: 0.9;
+  height: 1.1em; width: auto;  /* letters match the size of "Managed by" */
+  vertical-align: -0.32em;     /* sit the wordmark on the text baseline */
+  opacity: 0.85;
   transition: opacity 0.2s;
 }
 .footer__credit a:hover img { opacity: 1; }

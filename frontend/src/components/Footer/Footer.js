@@ -37,7 +37,7 @@ export default function Footer() {
           Managed by{' '}
           <a href="https://www.yatharthsocial.com/" target="_blank" rel="noopener noreferrer"
             aria-label="Yatharth (opens in a new tab)">
-            <img src={yatharthLogo} alt="Yatharth" width="95" height="24" />
+            <img src={yatharthLogo} alt="Yatharth" width="61" height="15" />
           </a>
         </span>
         <a href="#top" className="footer__top">Back to top ↑</a>
