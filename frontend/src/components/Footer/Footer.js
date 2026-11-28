@@ -32,7 +32,11 @@ export default function Footer() {
 
       <div className="container footer__base">
         <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
-        <a href="#top">Back to top ↑</a>
+        <span className="footer__credit">
+          Managed by{' '}
+          <a href="https://www.yatharthsocial.com/" target="_blank" rel="noopener noreferrer">Yatharth</a>
+        </span>
+        <a href="#top" className="footer__top">Back to top ↑</a>
       </div>
     </footer>
   );
