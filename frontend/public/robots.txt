@@ -20,4 +20,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://stay.casachalora.com/sitemap.xml
+Sitemap: https://www.casachalora.com/sitemap.xml
