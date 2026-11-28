@@ -1,85 +1,82 @@
-import logoHam from '../../assets/images/hamburger.png';
-import heroImage from '../../assets/images/hamburger.jpg';
+import { useEffect, useState } from 'react';
+import logo from '../../assets/images/Casa_Chalora_Logo.png';
 
-const NAV_LINKS = ['Home', 'Our Villa', 'Experiences', 'Gallery', 'Amenities', 'About Us', 'Contact Us'];
+export const NAV_LINKS = [
+  { id: 'villa',     label: 'The Villa' },
+  { id: 'amenities', label: 'Amenities' },
+  { id: 'gallery',   label: 'Gallery' },
+  { id: 'stay',      label: 'Your Stay' },
+  { id: 'location',  label: 'Location' },
+];
 
-export default function Navbar({ menuOpen, setMenuOpen, onBookNow, onMyAccount, token, userName }) {
-  const initials = token && userName
-    ? userName.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()
-    : '';
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Highlight the link for the section currently in view
+  useEffect(() => {
+    const sections = [...NAV_LINKS.map(l => l.id), 'enquire']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+    const io = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }),
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach(s => io.observe(s));
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (!open) return undefined;
+    const onKey = e => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const close = () => setOpen(false);
 
   return (
-    <>
-      {/* Fixed nav bar */}
-      <nav className="hero-nav">
-        <div className="hero-nav-left" />
-        <div className="hero-nav-right">
-          {/* Show avatar only when logged in */}
-          {token && (
-            <button className="hero-nav-account" onClick={onMyAccount} aria-label="My Account">
-              <span className="hero-nav-avatar-sm">{initials}</span>
-              <span>{userName.split(' ')[0]}</span>
-            </button>
-          )}
+    <header className={`nav${scrolled || open ? ' nav--solid' : ''}`}>
+      <div className="nav__inner">
+        <a href="#top" className="nav__brand" onClick={close} aria-label="Casa Chalora — back to top">
+          <img src={logo} alt="" className="nav__logo" />
+          <span className="nav__wordmark">Casa Chalora</span>
+        </a>
 
-          <button className="hero-nav-book" onClick={onBookNow}>BOOK NOW</button>
-          <button className="hero-nav-hamburger" onClick={() => setMenuOpen(true)} aria-label="Menu">
-            <span /><span /><span />
-          </button>
-        </div>
-      </nav>
+        <nav className="nav__links" aria-label="Sections">
+          {NAV_LINKS.map(l => (
+            <a key={l.id} href={`#${l.id}`}
+              className={`nav__link${active === l.id ? ' nav__link--active' : ''}`}>
+              {l.label}
+            </a>
+          ))}
+        </nav>
 
-      {/* Full-screen hamburger overlay */}
-      <div className={`menu-overlay${menuOpen ? ' menu-overlay--open' : ''}`} aria-hidden={!menuOpen}>
-        <div className={`menu-img-panel${menuOpen ? ' menu-img-panel--open' : ''}`}>
-          <img src={heroImage} alt="Casa Chalora Villa" className="menu-img" />
-          <div className="menu-img-overlay" />
-          <div className="menu-img-caption">
-            <span className="menu-img-sub">Luxury Villa</span>
-            <span className="menu-img-name">Casa Chalora</span>
-          </div>
-        </div>
+        <a href="#enquire" className="btn btn--light nav__cta" onClick={close}>Check Availability</a>
 
-        <div className={`menu-nav-panel${menuOpen ? ' menu-nav-panel--open' : ''}`}>
-          <div className="menu-top">
-            <img src={logoHam} alt="Casa Chalora" className="menu-logo" />
-            <button className="menu-close" onClick={() => setMenuOpen(false)} aria-label="Close menu">✕</button>
-          </div>
-
-          <nav className="menu-links">
-            {NAV_LINKS.map((link, i) => (
-              <a
-                key={link}
-                href={`#${link.toLowerCase().replace(/\s+/g, '-')}`}
-                className="menu-link"
-                style={{ '--link-delay': `${0.72 + i * 0.07}s` }}
-                onClick={() => setMenuOpen(false)}
-              >
-                <span className="menu-link-arrow">→</span>
-                <span className="menu-link-text">{link}</span>
-              </a>
-            ))}
-
-            {/* My Account */}
-            <button
-              className="menu-link menu-link--account"
-              style={{ '--link-delay': `${0.72 + NAV_LINKS.length * 0.07}s` }}
-              onClick={() => { setMenuOpen(false); onMyAccount(); }}
-            >
-              <span className="menu-link-arrow">→</span>
-              <span className="menu-link-text">
-                {token ? `My Account` : 'My Account'}
-              </span>
-              {token && <span className="menu-link-badge">{initials}</span>}
-            </button>
-          </nav>
-
-          <div className="menu-contact">
-            <p>casachalora@gmail.com</p>
-            <p>+91 98765 43210</p>
-          </div>
-        </div>
+        <button className={`nav__toggle${open ? ' nav__toggle--open' : ''}`}
+          onClick={() => setOpen(o => !o)}
+          aria-expanded={open} aria-controls="mobile-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}>
+          <span /><span />
+        </button>
       </div>
-    </>
+
+      <div id="mobile-menu" className={`nav__drawer${open ? ' nav__drawer--open' : ''}`} hidden={!open}>
+        {NAV_LINKS.map(l => (
+          <a key={l.id} href={`#${l.id}`} className="nav__drawer-link" onClick={close}>{l.label}</a>
+        ))}
+        <a href="#enquire" className="btn btn--light" onClick={close}>Check Availability</a>
+      </div>
+    </header>
   );
 }

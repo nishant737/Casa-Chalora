@@ -1,61 +1,47 @@
 import { useEffect, useRef, useState } from 'react';
-import logoImg from '../../assets/images/Casa_Chalora_Logo.png';
-import aboutVideo from '../../assets/images/aboutus.mp4';
+import logo from '../../assets/images/Casa_Chalora_Logo.png';
+import heroVideo from '../../assets/images/aboutus.mp4';
+import poster from '../../assets/images/casa-ourvilla.jpg';
+import site from '../../siteConfig';
 
 export default function Hero() {
   const videoRef = useRef(null);
-  const [logoVisible,  setLogoVisible]  = useState(false);
-  const [logoSmall,    setLogoSmall]    = useState(false);
-  const [videoReady,   setVideoReady]   = useState(false);
+  const [ready, setReady] = useState(false);
 
+  // Skip the first few seconds of the clip and loop the best part
   useEffect(() => {
-    const t1 = setTimeout(() => setLogoVisible(true), 300);
-    const t2 = setTimeout(() => setLogoSmall(true), 300 + 1600 + 1200);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
-  }, []);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const handleTimeUpdate = () => { if (video.currentTime >= 26.5) video.currentTime = 4; };
-    const handleSeeked    = () => { setVideoReady(true); video.play().catch(() => {}); };
-    const handleLoaded    = () => { video.currentTime = 4; };
-    video.addEventListener('timeupdate',     handleTimeUpdate);
-    video.addEventListener('loadedmetadata', handleLoaded);
-    video.addEventListener('seeked',         handleSeeked);
-    if (video.readyState >= 1) handleLoaded();
+    const v = videoRef.current;
+    if (!v) return undefined;
+    const onMeta = () => { v.currentTime = 4; };
+    const onSeeked = () => { setReady(true); v.play().catch(() => {}); };
+    const onTime = () => { if (v.currentTime >= 26.5) v.currentTime = 4; };
+    v.addEventListener('loadedmetadata', onMeta);
+    v.addEventListener('seeked', onSeeked, { once: true });
+    v.addEventListener('timeupdate', onTime);
+    if (v.readyState >= 1) onMeta();
     return () => {
-      video.removeEventListener('timeupdate',     handleTimeUpdate);
-      video.removeEventListener('loadedmetadata', handleLoaded);
-      video.removeEventListener('seeked',         handleSeeked);
+      v.removeEventListener('loadedmetadata', onMeta);
+      v.removeEventListener('seeked', onSeeked);
+      v.removeEventListener('timeupdate', onTime);
     };
   }, []);
 
   return (
-    <section id="home" className="hero-section">
-      <video ref={videoRef}
-        className={`hero-bg-video${videoReady ? ' hero-bg-video--ready' : ''}`}
-        src={aboutVideo} autoPlay muted playsInline preload="auto" />
-      <div className="hero-bg-overlay" />
-      <div className={`hero-logo-wrap${logoVisible ? ' hero-logo-wrap--visible' : ''}${logoSmall ? ' hero-logo-wrap--small' : ''}`}>
-        <img src={logoImg} alt="Casa Chalora" className="hero-logo" />
-      </div>
-      <div className="hero-follow">
-        <span className="hero-follow-label">FOLLOW US</span>
-        <div className="hero-follow-icons">
-          <a href="https://www.instagram.com/casachaloragoa/?hl=en" target="_blank" rel="noreferrer" className="hero-follow-icon" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-              <circle cx="12" cy="12" r="4"/>
-              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
-            </svg>
-          </a>
-          <a href="https://facebook.com" target="_blank" rel="noreferrer" className="hero-follow-icon" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-            </svg>
-          </a>
-        </div>
+    <section id="top" className="hero">
+      <img src={poster} alt="" className="hero__media" />
+      <video ref={videoRef} className={`hero__media hero__video${ready ? ' is-ready' : ''}`}
+        src={heroVideo} muted playsInline autoPlay preload="auto" aria-hidden="true" />
+      <div className="hero__shade" />
+
+      <div className="hero__content">
+        <img src={logo} alt="Casa Chalora" className="hero__logo" />
+        <p className="hero__tagline">{site.tagline}</p>
+        <ul className="hero__facts">
+          <li>{site.maxGuests} Guests</li>
+          <li>3 Bedrooms</li>
+          <li>5 Baths</li>
+          <li>Private Pool</li>
+        </ul>
       </div>
     </section>
   );
