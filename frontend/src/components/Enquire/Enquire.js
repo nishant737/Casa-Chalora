@@ -65,7 +65,7 @@ const Icon = {
 const PERKS = [
   { icon: Icon.key,  title: 'Book direct with the owner', text: `Your message or call goes straight to ${site.host.name}.` },
   { icon: Icon.pool, title: 'A private pool, only for your group', text: '37 × 11 ft, with a shallow corner for little ones. Open 8 AM to 10 PM.' },
-  { icon: Icon.bell, title: 'A butler and a cook, so nobody’s on duty', text: 'Meals cooked on request and staff at the villa throughout your stay.' },
+  { icon: Icon.bell, title: 'A butler and a cook, so nobody’s on duty', text: 'Meals cooked on request, and a full-time butler at the villa throughout your stay.' },
 ];
 
 function Avatar({ size }) {

@@ -23,8 +23,8 @@ const FAQ = [
     a: 'Yes, pets are welcome for a pet fee of ₹1,500.',
   },
   {
-    q: 'Are meals and staff available at the villa?',
-    a: 'Yes. A cook prepares meals on request and a butler and staff are at the villa throughout your stay. There is also a BBQ area and a bar counter.',
+    q: 'Are meals and a butler available at the villa?',
+    a: 'Yes. A cook prepares meals on request and a full-time butler looks after you throughout your stay. There is also a BBQ area, a bar counter and a billiards lounge.',
   },
   {
     q: 'What are the check-in and check-out times?',

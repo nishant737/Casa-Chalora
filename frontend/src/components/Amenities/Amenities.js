@@ -1,21 +1,21 @@
 import privatePool from '../../assets/images/amenities/private-pool.jpg';
-import pool        from '../../assets/images/amenities/pool.jpg';
+import billiards   from '../../assets/images/amenities/pool.jpg';
 import bbq         from '../../assets/images/amenities/bbq.jpg';
 import bar         from '../../assets/images/amenities/bar.jpg';
 import games       from '../../assets/images/amenities/games.jpg';
 import kitchen     from '../../assets/images/amenities/kitchen.jpg';
 import acRoom      from '../../assets/images/amenities/ac-room.jpg';
-import staff       from '../../assets/images/amenities/staff.jpg';
+import butler      from '../../assets/images/amenities/staff.jpg';
 
 const AMENITIES = [
   { src: privatePool, name: 'Private Pool',           sub: 'Your own plunge, no one else’s' },
-  { src: pool,        name: 'Pool Deck',              sub: 'Loungers beside clear water' },
+  { src: billiards,   name: 'Billiards Lounge',       sub: 'A pool table and sofas to unwind' },
   { src: bbq,         name: 'BBQ & Al Fresco',        sub: 'Grill dinners under open skies' },
   { src: bar,         name: 'Bar & Lounge',           sub: 'A stocked counter for sundowners' },
   { src: games,       name: 'Indoor & Outdoor Games', sub: 'Something for every mood' },
   { src: kitchen,     name: 'Personal Cook',          sub: 'Meals made to order, on request' },
   { src: acRoom,      name: 'Air-conditioned Rooms',  sub: 'Cool, quiet bedrooms' },
-  { src: staff,       name: 'Driver & Staff',         sub: 'Staff and driver quarters on site' },
+  { src: butler,      name: 'Full-time Butler',       sub: 'Looking after you all through your stay' },
 ];
 
 export default function Amenities() {

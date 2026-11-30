@@ -1,4 +1,6 @@
 // Every contact detail on the site comes from here — edit once, updates everywhere.
+import joshuaPhoto from './assets/images/joshua.jpg';
+
 const site = {
   name: 'Casa Chalora',
   tagline: 'A private pool villa in Candolim, North Goa',
@@ -26,9 +28,7 @@ const site = {
   host: {
     name: 'Joshua',
     note: 'Superhost on Airbnb, replies within an hour',
-    // Put a photo in src/assets/images and import it here, e.g.
-    // photo: require('./assets/images/joshua.jpg'),
-    photo: null,
+    photo: joshuaPhoto,
   },
 };
 
